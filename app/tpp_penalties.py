@@ -410,7 +410,8 @@ def coach_find(name: str):
         raise HTTPException(status_code=502, detail=f"Transfermarkt could not be reached: {exc}")
     html_text = content.decode("utf-8", errors="replace")
     found = {}
-for slug, cid in re.findall(r'href="/([a-z0-9-]+)/profil/(?:trainer|mitarbeiter)/(\d+)"', html_text):
+    for slug, cid in re.findall(r'href="/([a-z0-9-]+)/profil/(?:trainer|mitarbeiter)/(\d+)"', html_text):
+        found.setdefault(cid, slug)
     return {"name": name, "status": status, "coaches": [{"id": k, "slug": v} for k, v in found.items()][:10]}
 
 
